@@ -1,0 +1,109 @@
+# Tabela de código Morse
+codigo_morse = {
+    "A": ".-",
+    "B": "-...",
+    "C": "-.-.",
+    "D": "-..",
+    "E": ".",
+    "F": "..-.",
+    "G": "--.",
+    "H": "....",
+    "I": "..",
+    "J": ".---",
+    "K": "-.-",
+    "L": ".-..",
+    "M": "--",
+    "N": "-.",
+    "O": "---",
+    "P": ".--.",
+    "Q": "--.-",
+    "R": ".-.",
+    "S": "...",
+    "T": "-",
+    "U": "..-",
+    "V": "...-",
+    "W": ".--",
+    "X": "-..-",
+    "Y": "-.--",
+    "Z": "--..",
+    "0": "-----",
+    "1": ".----",
+    "2": "..---",
+    "3": "...--",
+    "4": "....-",
+    "5": ".....",
+    "6": "-....",
+    "7": "--...",
+    "8": "---..",
+    "9": "----."
+}
+
+
+# Função para converter texto em Morse
+def converter_para_morse(texto):
+    texto = texto.upper()
+    mensagem_morse = ""
+
+    for letra in texto:
+        if letra == " ":
+            mensagem_morse += "/ "
+        elif letra in codigo_morse:
+            mensagem_morse += codigo_morse[letra] + " "
+        else:
+            mensagem_morse += "? "
+
+    return mensagem_morse.strip()
+
+
+# Criação automática da tabela invertida
+morse_para_texto = {}
+
+for letra, codigo in codigo_morse.items():
+    morse_para_texto[codigo] = letra
+
+
+# Função para decodificar Morse em texto
+def decodificar_morse(mensagem_morse):
+    partes = mensagem_morse.split()
+    mensagem_texto = ""
+
+    for codigo in partes:
+        if codigo == "/":
+            mensagem_texto += " "
+        elif codigo in morse_para_texto:
+            mensagem_texto += morse_para_texto[codigo]
+        else:
+            mensagem_texto += "?"
+
+    return mensagem_texto
+
+
+# Programa principal
+while True:
+    print("\n=== CONVERSOR DE CÓDIGO MORSE ===")
+    print("1 - Converter texto para Morse")
+    print("2 - Decodificar Morse para texto")
+    print("3 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        mensagem = input("Digite a mensagem: ")
+        resultado = converter_para_morse(mensagem)
+
+        print("\nMensagem em Morse:")
+        print(resultado)
+
+    elif opcao == "2":
+        mensagem = input("Digite a mensagem em Morse: ")
+        resultado = decodificar_morse(mensagem)
+
+        print("\nMensagem decodificada:")
+        print(resultado)
+
+    elif opcao == "3":
+        print("Encerrando o programa...")
+        break
+
+    else:
+        print("Opção inválida. Tente novamente.")
